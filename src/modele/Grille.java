@@ -46,6 +46,9 @@ public class Grille {
     /** Source d'aléatoire pour le mélange. */
     private final Random random = new Random();
 
+    /**  Directions possibles : haut, bas, gauche, droite */ 
+    private final int[][] directions = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
+
     
 
     /**
@@ -116,8 +119,7 @@ public class Grille {
         int nbMouvements = Math.max(500, 200 * nbLignes * nbColonnes);
         int dernierDx = 0, dernierDy = 0;  // évite de revenir immédiatement en arrière pour assurer les deplacement du trou 
 
-        // Directions possibles : haut, bas, gauche, droite
-        int[][] directions = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
+        
 
         for (int i = 0; i < nbMouvements; i++) {
             // Construire la liste des voisins déplaçables 
