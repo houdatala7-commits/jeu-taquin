@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Taquin" default="run" basedir=".">
+
+    <!-- Répertoires -->
+    <property name="src.dir"   value="src"/>
+    <property name="build.dir" value="build"/>
+    <property name="dist.dir"  value="dist"/>
+    <property name="doc.dir"   value="doc"/>
+
+    <!-- Classe principale -->
+    <property name="main.class" value="Main"/>
+
+    <!-- ==================== clean ==================== -->
+    <target name="clean" description="Supprime les fichiers compilés">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+    <!-- ==================== compile ==================== -->
+    <target name="compile" description="Compile les sources">
+        <mkdir dir="${build.dir}"/>
+        <javac srcdir="${src.dir}"
+               destdir="${build.dir}"
+               includeantruntime="false"
+               encoding="UTF-8">
+            <classpath>
+                <pathelement location="${build.dir}"/>
+            </classpath>
+        </javac>
+    </target>
+
+    <!-- ==================== run ==================== -->
+    <target name="run" depends="compile" description="Lance le jeu (interface graphique)">
+        <java classname="${main.class}" fork="true">
+            <classpath>
+                <pathelement location="${build.dir}"/>
+            </classpath>
+        </java>
+    </target>
+
+    <!-- ==================== run-console ==================== -->
+    <target name="run-console" depends="compile" description="Lance le jeu en mode console">
+        <java classname="${main.class}" fork="true">
+            <classpath>
+                <pathelement location="${build.dir}"/>
+            </classpath>
+            <arg value="console"/>
+        </java>
+    </target>
+
+    <!-- ==================== jar ==================== -->
+    <target name="jar" depends="compile" description="Crée le fichier .jar dans dist/">
+        <mkdir dir="${dist.dir}"/>
+        <jar destfile="${dist.dir}/taquin.jar" basedir="${build.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <!-- ==================== javadoc ==================== -->
+    <target name="javadoc" description="Génère la Javadoc dans doc/">
+        <mkdir dir="${doc.dir}"/>
+        <javadoc sourcepath="${src.dir}"
+                 destdir="${doc.dir}"
+                 encoding="UTF-8"
+                 docencoding="UTF-8"
+                 charset="UTF-8"
+                 author="true"
+                 version="true"
+                 use="true"
+                 windowtitle="Taquin – Documentation">
+            <packageset dir="${src.dir}" defaultexcludes="yes"/>
+        </javadoc>
+    </target>
+
+    <!-- ==================== all ==================== -->
+    <target name="all" depends="clean, compile, jar, javadoc"
+            description="Compile, crée le jar et la javadoc"/>
+
+</project>
