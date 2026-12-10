@@ -9,16 +9,22 @@ Jeu du taquin en Java avec interface graphique Swing, réalisé en binôme dans 
 
 ## Lancer le jeu
 
-Avec Ant :
+Prérequis : Java (JDK) et Apache Ant.
+
 ```bash
-ant
+ant run       # compile, génère le JAR et lance le jeu
 ```
 
-Ou à la main :
-```bash
-javac -d build $(find src -name "*.java")
-java -cp build Main
-```
+Autres commandes :
+
+| Commande      | Action                                         |
+|---------------|------------------------------------------------|
+| `ant compile` | Compile les sources                            |
+| `ant jar`     | Génère le fichier JAR dans `livraison/dist/`   |
+| `ant run`     | Compile, génère le JAR et exécute l'application |
+| `ant clean`   | Nettoie les fichiers générés                   |
+
+📄 Le rapport complet du projet est disponible dans [rapport.pdf](rapport.pdf).
 
 ## Technologies
 Java · Swing · MVC · Pattern Observateur · Ant · Javadoc · Git
