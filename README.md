@@ -8,12 +8,17 @@ Jeu du taquin en Java avec interface graphique Swing, réalisé en binôme dans 
 - **controleur** : `ControleurClavier` et `ControleurSouris`
 
 ## Lancer le jeu
+
 Avec Ant :
-    ant
+```bash
+ant
+```
 
 Ou à la main :
-    javac -d build $(find src -name "*.java")
-    java -cp build Main
+```bash
+javac -d build $(find src -name "*.java")
+java -cp build Main
+```
 
 ## Technologies
 Java · Swing · MVC · Pattern Observateur · Ant · Javadoc · Git
