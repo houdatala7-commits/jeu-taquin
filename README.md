@@ -6,7 +6,7 @@ Jeu du taquin en Java avec interface graphique Swing, réalisé en binôme dans 
 - **modele** : `Grille`, `Piece`, `Trou`, et `GrilleListener` (pattern Observateur pour notifier les vues)
 - **vue** : `FenetrePrincipale`, `VueGrilleGraphique`, `VueCasePiece` (Swing) et `VueConsole`
 - **controleur** : `ControleurClavier` et `ControleurSouris`
-
+![Aperçu du jeu](apercu.png)
 ## Lancer le jeu
 
 Prérequis : Java (JDK) et Apache Ant.
