@@ -18,5 +18,5 @@ Ou à la main :
 ## Technologies
 Java · Swing · MVC · Pattern Observateur · Ant · Javadoc · Git
 
-## Auteurs
+## Auteur
 - TALAMALEK Nour El Houda
